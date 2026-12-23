@@ -8,7 +8,7 @@ const STARS = Array.from({ length: 18 }, (_, k) => ({
 
 const WAYPOINTS = [10, 34, 58, 84];
 
-/** Autonomous surface vehicle sailing between waypoints with live-looking telemetry. */
+/** Autonomous surface vehicle sailing between waypoints on a GPU-composited lane. */
 export function AsvScene() {
   const [t, setT] = useState({ lat: 12.9512, lon: 80.2134, hdg: 84, spd: 1.8, rssi: -71 });
 
@@ -29,32 +29,52 @@ export function AsvScene() {
     <div className="glass a-cy stage rv lf" aria-hidden="true">
       <span className="px stlab">ASV.MISSION // LIVE TELEMETRY</span>
       <div className="sky" />
-      {STARS.map((s, i) => <span key={i} className="star" style={s} />)}
+      {STARS.map((s, i) => (
+        <span key={i} className="star" style={s} />
+      ))}
       <div className="glass a-cy px hud">
-        <b>LAT</b><span>{t.lat.toFixed(4)} N</span>
-        <b>LON</b><span>{t.lon.toFixed(4)} E</span>
-        <b>HDG</b><span>{String(t.hdg).padStart(3, '0')}°</span>
-        <b>SPD</b><span>{t.spd.toFixed(1)} kn</span>
-        <b>LORA</b><span>{t.rssi} dBm</span>
-        <b>GPS</b><span><span className="blink">●</span> FIX</span>
+        <b>LAT</b>
+        <span>{t.lat.toFixed(4)} N</span>
+        <b>LON</b>
+        <span>{t.lon.toFixed(4)} E</span>
+        <b>HDG</b>
+        <span>{String(t.hdg).padStart(3, '0')}°</span>
+        <b>SPD</b>
+        <span>{t.spd.toFixed(1)} kn</span>
+        <b>LORA</b>
+        <span>{t.rssi} dBm</span>
+        <b>GPS</b>
+        <span>
+          <span className="blink">●</span> FIX
+        </span>
       </div>
       <div className="sea">
-        <div className="wave w1" /><div className="wave w2" /><div className="wave w3" />
+        <div className="wave w1" />
+        <div className="wave w2" />
+        <div className="wave w3" />
       </div>
       <div className="route" />
       {WAYPOINTS.map((x, i) => (
         <span key={x}>
           <span className="wp" style={{ left: `${x}%` }} />
-          <span className="px wpl" style={{ left: `${x}%` }}>WP{i + 1}</span>
+          <span className="px wpl" style={{ left: `${x}%` }}>
+            WP{i + 1}
+          </span>
         </span>
       ))}
-      <div className="asv-move">
-        <div className="asv-flip">
-          <div className="asv">
-            <div className="wake" />
-            <div className="hull" /><div className="hstripe" />
-            <div className="cabin" /><div className="mast" /><div className="ant" />
-            <span className="ring" /><span className="ring r2" />
+      <div className="asv-lane">
+        <div className="asv-move">
+          <div className="asv-flip">
+            <div className="asv">
+              <div className="wake" />
+              <div className="hull" />
+              <div className="hstripe" />
+              <div className="cabin" />
+              <div className="mast" />
+              <div className="ant" />
+              <span className="ring" />
+              <span className="ring r2" />
+            </div>
           </div>
         </div>
       </div>
