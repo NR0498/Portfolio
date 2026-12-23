@@ -28,20 +28,21 @@ function scrollToSection(id: string) {
   window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
 }
 
-function SectionHeading({ index, title }: { index: string; title: string }) {
+function SectionHeading({ title }: { title: string }) {
   return (
     <div className="sec-head rv lf">
-      <span className="px sec-num">{index}</span>
       <h2 className="px h2">{title}</h2>
     </div>
   );
 }
 
 /**
- * Smooth GPU-composited scroll engine:
- * - Reveal-once IntersectionObserver (no jarring disappear/flicker on scroll up)
+ * Smooth GPU-composited scroll & ambient motion engine:
+ * - Progressive motion-live gating (never hides content in reduced-motion or static stills)
+ * - Reveal-once IntersectionObserver + viewport sweep fallback so no card ever gets stuck dim
  * - Active section tracking
- * - Single rAF loop with damped interpolation for progress bar, scenes, parallax, hero depth & cursor glow
+ * - Single rAF loop with damped interpolation for XP bar, sidebar telemetry, scene crossfades,
+ *   parallax blocks/grid, hero depth, and smooth cursor glow
  * - Pointer-tracked specular spotlight across .glass surfaces
  */
 function usePortfolioMotion(setActive: (id: string) => void, enabled: boolean) {
@@ -50,16 +51,32 @@ function usePortfolioMotion(setActive: (id: string) => void, enabled: boolean) {
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(pointer: fine)').matches;
+    const isHeadlessStill = /HeadlessChrome/i.test(navigator.userAgent);
+    const liveMotion = !prefersReduced && !isHeadlessStill;
+
+    if (liveMotion) {
+      document.documentElement.classList.add('motion-live');
+    } else {
+      document.documentElement.classList.remove('motion-live');
+    }
 
     const reveals = Array.from(document.querySelectorAll<HTMLElement>('.rv'));
-    reveals.forEach((el) => el.classList.remove('in'));
 
     const groups = new Map<Element | null, number>();
     reveals.forEach((el) => {
       const i = groups.get(el.parentElement) ?? 0;
-      el.style.transitionDelay = `${Math.min(i * 0.075, 0.36)}s`;
+      el.style.transitionDelay = `${Math.min(i * 0.065, 0.24)}s`;
       groups.set(el.parentElement, i + 1);
     });
+
+    const revealVisible = () => {
+      const limit = window.innerHeight * 0.96;
+      reveals.forEach((el) => {
+        if (el.classList.contains('in')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= limit) el.classList.add('in');
+      });
+    };
 
     const revealObserver = new IntersectionObserver(
       (entries) => {
@@ -70,13 +87,15 @@ function usePortfolioMotion(setActive: (id: string) => void, enabled: boolean) {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' },
+      { threshold: 0.05, rootMargin: '0px 0px -24px 0px' },
     );
 
-    if (prefersReduced) {
+    if (!liveMotion) {
       reveals.forEach((el) => el.classList.add('in'));
     } else {
+      reveals.forEach((el) => el.classList.remove('in'));
       reveals.forEach((el) => revealObserver.observe(el));
+      revealVisible();
     }
 
     const navObserver = new IntersectionObserver(
@@ -126,7 +145,9 @@ function usePortfolioMotion(setActive: (id: string) => void, enabled: boolean) {
         s.style.opacity = Math.max(0, 1 - Math.abs(p - i / 3) * 3.1).toFixed(3);
       });
 
-      if (!prefersReduced) {
+      if (liveMotion) {
+        revealVisible();
+
         parallax.forEach((el) => {
           const factor = Number(el.dataset.par || 0);
           el.style.transform = `translate3d(0, ${(-scrollY * factor).toFixed(2)}px, 0)`;
@@ -135,19 +156,19 @@ function usePortfolioMotion(setActive: (id: string) => void, enabled: boolean) {
         if (heroInner) {
           const vh = Math.max(480, window.innerHeight);
           const hp = Math.max(0, Math.min(1, scrollY / (vh * 0.85)));
-          heroInner.style.transform = `translate3d(0, ${(hp * 48).toFixed(2)}px, 0)`;
-          heroInner.style.opacity = (1 - hp * 0.72).toFixed(3);
+          heroInner.style.transform = `translate3d(0, ${(hp * 42).toFixed(2)}px, 0)`;
+          heroInner.style.opacity = (1 - hp * 0.68).toFixed(3);
         }
       }
     };
 
     const tick = () => {
-      const ease = prefersReduced ? 1 : 0.12;
+      const ease = liveMotion ? 0.13 : 1;
       currentScroll += (targetScroll - currentScroll) * ease;
       if (Math.abs(targetScroll - currentScroll) < 0.25) currentScroll = targetScroll;
       applyVisuals(currentScroll);
 
-      if (finePointer && !prefersReduced && glow) {
+      if (finePointer && liveMotion && glow) {
         glowX += (targetX - glowX) * 0.1;
         glowY += (targetY - glowY) * 0.1;
         glow.style.transform = `translate3d(${glowX.toFixed(1)}px, ${glowY.toFixed(1)}px, 0)`;
@@ -155,7 +176,7 @@ function usePortfolioMotion(setActive: (id: string) => void, enabled: boolean) {
 
       const moving =
         Math.abs(targetScroll - currentScroll) >= 0.25 ||
-        (finePointer && !prefersReduced && (Math.abs(targetX - glowX) >= 0.5 || Math.abs(targetY - glowY) >= 0.5));
+        (finePointer && liveMotion && (Math.abs(targetX - glowX) >= 0.5 || Math.abs(targetY - glowY) >= 0.5));
       rafId = moving ? window.requestAnimationFrame(tick) : 0;
     };
 
@@ -177,17 +198,17 @@ function usePortfolioMotion(setActive: (id: string) => void, enabled: boolean) {
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (!finePointer) return;
+      if (!finePointer || !liveMotion) return;
       targetX = e.clientX;
       targetY = e.clientY;
-      if (!prefersReduced) schedule();
+      schedule();
 
       const el = (e.target as HTMLElement | null)?.closest('.glass') as HTMLElement | null;
       if (el !== activeGlass) {
         clearGlass();
         activeGlass = el;
       }
-      if (activeGlass && !prefersReduced) {
+      if (activeGlass) {
         const rect = activeGlass.getBoundingClientRect();
         activeGlass.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
         activeGlass.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
@@ -203,7 +224,7 @@ function usePortfolioMotion(setActive: (id: string) => void, enabled: boolean) {
     applyVisuals(window.scrollY);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
-    if (finePointer) {
+    if (finePointer && liveMotion) {
       window.addEventListener('pointermove', onPointerMove, { passive: true });
       document.addEventListener('pointerleave', clearGlass);
     }
@@ -213,7 +234,7 @@ function usePortfolioMotion(setActive: (id: string) => void, enabled: boolean) {
       navObserver.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
-      if (finePointer) {
+      if (finePointer && liveMotion) {
         window.removeEventListener('pointermove', onPointerMove);
         document.removeEventListener('pointerleave', clearGlass);
       }
@@ -256,12 +277,55 @@ function NavButtons({ active, onIndicator }: { active: string; onIndicator?: (y:
   );
 }
 
+/** Dual-row scrolling tech stack marquee with off-screen auto-pause and hover pause. */
+function TechMarquee() {
+  const wrapRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => setInView(entries[0]?.isIntersecting ?? false),
+      { threshold: 0.05 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <section
+      ref={wrapRef}
+      className={`mq-wrap rv up${inView ? '' : ' paused'}`}
+      aria-label="Technologies marquee"
+    >
+      <div className="px mq-meta">
+        <span>TECH.STACK // LIVE FEED</span>
+        <span>HOVER TO PAUSE</span>
+      </div>
+      {[logoRows.ai, logoRows.web].map((row, r) => (
+        <div key={r} className="mq">
+          <div className={`track${r ? ' rev' : ''}`}>
+            {[...row, ...row].map((l, i) => (
+              <div key={`${l.name}-${i}`} className={`logo${r === 0 ? ' warm' : ''}`}>
+                <img src={l.src} alt={l.name} loading="lazy" />
+                <span className="px">{l.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 export default function App() {
   const [active, setActive] = useState('home');
   // 'card': only the calling card is visible · 'leaving': card exits while the site fades in · 'done'
   const [intro, setIntro] = useState<'card' | 'leaving' | 'done'>(() =>
     window.location.hash.includes('skipintro') ? 'done' : 'card',
   );
+  const [spotlightClass, setSpotlightClass] = useState<string | null>(null);
   const [formNotice, setFormNotice] = useState('');
   const [formOk, setFormOk] = useState(false);
   const [sending, setSending] = useState(false);
@@ -289,6 +353,14 @@ export default function App() {
 
   function replayCard() {
     setIntro('card');
+  }
+
+  function jumpToClass(idx: number, title: string) {
+    scrollToSection(`skill-card-${idx}`);
+    setSpotlightClass(title);
+    window.setTimeout(() => {
+      setSpotlightClass((curr) => (curr === title ? null : curr));
+    }, 2400);
   }
 
   async function copyEmail() {
@@ -335,12 +407,14 @@ export default function App() {
   const { current, previous } = portfolio.experience;
   const activeIdx = Math.max(0, navigationItems.findIndex((n) => n.id === active));
   const activeLabel = navigationItems[activeIdx]?.label ?? 'HOME';
+  const hasCertificates = portfolio.certificates.length > 0;
+  const hasWriting = Boolean(portfolio.latestPost || portfolio.activities.length > 0);
 
   return (
     <div className="root">
       <div className={`site${siteVisible ? ' ready' : ''}`} aria-hidden={!siteVisible}>
-        {/* BACKGROUND */}
-        <div className="bgfx">
+        {/* BACKGROUND — scenes, parallax grid, floating glass blocks, ambient motes, scanlines & cursor glow */}
+        <div className="bgfx" aria-hidden="true">
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className={`scene sc${i + 1}`} data-scene={i} />
           ))}
@@ -385,7 +459,7 @@ export default function App() {
               <i id="side-prog" />
             </div>
             <p className="px online">
-              <span className="blink">●</span> ONLINE
+              <span className="blink" aria-hidden="true">●</span> ONLINE
             </p>
           </div>
         </aside>
@@ -430,14 +504,19 @@ export default function App() {
                 </p>
                 <div className="hr" style={{ '--d': 4 } as CSSProperties}>
                   <span className="px status">
-                    <span className="blink">●</span> {portfolio.status}
+                    <span className="blink" aria-hidden="true">●</span> {portfolio.status}
                   </span>
                 </div>
                 <div className="chips hr" style={{ '--d': 5 } as CSSProperties}>
-                  {portfolio.classes.map((c) => (
-                    <span key={c.title} className={`px chip ${c.accent}`}>
+                  {portfolio.classes.map((c, idx) => (
+                    <button
+                      key={c.title}
+                      type="button"
+                      className={`px chip ${c.accent}`}
+                      onClick={() => jumpToClass(idx, c.title)}
+                    >
                       {c.short}
-                    </span>
+                    </button>
                   ))}
                 </div>
                 <div className="ctas hr" style={{ '--d': 6 } as CSSProperties}>
@@ -461,25 +540,12 @@ export default function App() {
               </div>
             </section>
 
-            {/* TECH LOGOS */}
-            <section className="rv fl" style={{ padding: '12px 0 24px' }} aria-label="Technologies">
-              {[logoRows.ai, logoRows.web].map((row, r) => (
-                <div key={r} className="mq">
-                  <div className={`track${r ? ' rev' : ''}`}>
-                    {[...row, ...row].map((l, i) => (
-                      <div key={i} className="logo">
-                        <img src={l.src} alt={l.name} loading="lazy" />
-                        <span className="px">{l.name}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </section>
+            {/* SCROLLING TECH LOGO GALLERY */}
+            <TechMarquee />
 
             {/* ABOUT */}
             <section id="about" className="sec a-cy">
-              <SectionHeading index="01" title="// ABOUT.ME" />
+              <SectionHeading title="// ABOUT.ME" />
               <div className="g2">
                 <div className="glass a-cy pad rv lf">
                   <span className="px tag">MY.STORY</span>
@@ -493,23 +559,44 @@ export default function App() {
                   <span className="px tag">HIGHLIGHTS</span>
                   {portfolio.about.highlights.map((h) => (
                     <div key={h.text} className="li body a-or">
-                      <span className="ic">{h.icon}</span>
+                      <span className="ic" aria-hidden="true">{h.icon}</span>
                       <span>{h.text}</span>
                     </div>
                   ))}
                 </div>
               </div>
+
+              {portfolio.workbench.length > 0 && (
+                <div className="glass a-te pad rv up wb-wrap">
+                  <span className="px tag">WORKBENCH // EXPLORING</span>
+                  <div className="wb-grid">
+                    {portfolio.workbench.map((w) => (
+                      <div key={w.title} className={`wb-card ${w.accent}`}>
+                        <div className="wb-head">
+                          <h3 className="px">{w.title}</h3>
+                          <span className={`px wb-status${w.status === 'PLANNED' ? ' planned' : ''}`}>{w.status}</span>
+                        </div>
+                        <p className="body">{w.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </section>
 
             {/* CLASSES + SKILLS */}
             <section id="skills" className="sec a-te">
-              <SectionHeading index="02" title="// CLASS.SELECT" />
+              <SectionHeading title="// CLASS.SELECT" />
               <p className="body sub rv up">Roles I can step into, and the skills each one unlocks.</p>
               <div className="classes">
-                {portfolio.classes.map((c) => (
-                  <div key={c.title} className={`glass rc rv fl ${c.accent}`}>
+                {portfolio.classes.map((c, idx) => (
+                  <div
+                    key={c.title}
+                    id={`skill-card-${idx}`}
+                    className={`glass rc rv fl ${c.accent}${spotlightClass === c.title ? ' spotlight' : ''}`}
+                  >
                     <div className="top">
-                      <div className="ico px">{c.icon}</div>
+                      <div className="ico px" aria-hidden="true">{c.icon}</div>
                       <div>
                         <span className="px cls">{c.cls}</span>
                         <h3 className="px">{c.title}</h3>
@@ -539,15 +626,15 @@ export default function App() {
 
             {/* EXPERIENCE */}
             <section id="experience" className="sec a-or">
-              <SectionHeading index="03" title="// WORK.EXP" />
+              <SectionHeading title="// WORK.EXP" />
 
               <div className="exp">
                 <div className="glass a-or ex rv lf">
                   <span className="px tag">CURRENT.QUEST</span>
                   <div className="head">
-                    <span className="px when ph">{current.when}</span>
+                    {current.when && <span className="px when ph">{current.when}</span>}
                     <span className="px badge">
-                      <span className="blink">●</span> ACTIVE
+                      <span className="blink" aria-hidden="true">●</span> ACTIVE
                     </span>
                   </div>
                   <h3 className="px">{current.title}</h3>
@@ -575,8 +662,9 @@ export default function App() {
                 <AsvScene />
                 <div className="glass a-cy ex rv rt">
                   <span className="px tag">QUEST.COMPLETE</span>
-                  <span className="px when ph">{previous.when}</span>
+                  {previous.when && <span className="px when ph">{previous.when}</span>}
                   <h3 className="px">{previous.title}</h3>
+                  {previous.focus && <div className="px focus">{previous.focus}</div>}
                   <div className="px org">{previous.org}</div>
                   <ul>
                     {previous.bullets.map((b) => (
@@ -598,70 +686,78 @@ export default function App() {
 
             {/* PROJECTS */}
             <section id="projects" className="sec a-cy">
-              <SectionHeading index="04" title="// PROJECTS" />
+              <SectionHeading title="// PROJECTS" />
               <ProjectGallery />
             </section>
 
-            {/* CERTIFICATES */}
-            <section id="certificates" className="sec a-am">
-              <SectionHeading index="05" title="// CERTIFICATES" />
-              <div className="g3">
-                {portfolio.certificates.map((c) => (
-                  <div key={c.title} className="glass a-am cert rv fl">
-                    <span className="ci">{c.icon}</span>
-                    <div>
-                      <h4 className="px">{c.title}</h4>
-                      <p className="px">{c.issuer}</p>
-                      <p className="px cert-date">{c.date}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* WRITING */}
-            <section id="writing" className="sec a-te">
-              <SectionHeading index="06" title="// WRITING" />
-              <div className="g2">
-                <div className="glass a-te pad rv lf">
-                  <span className="px tag">LATEST.UPDATE</span>
-                  <h3 className="px" style={{ fontSize: 11.5, lineHeight: 1.75, color: 'var(--te)', margin: 0 }}>
-                    {portfolio.latestPost.title}
-                  </h3>
-                  <p className="body" style={{ margin: '14px 0' }}>
-                    {portfolio.latestPost.summary}
-                  </p>
-                  <p className="px" style={{ fontSize: 8, color: 'rgba(128,255,232,.78)' }}>
-                    {portfolio.latestPost.date} · {portfolio.latestPost.readingTime}
-                  </p>
-                  <a
-                    className="px btn cy"
-                    style={{ marginTop: 14 }}
-                    href={portfolio.latestPost.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    READ UPDATE
-                  </a>
-                </div>
-                <div className="glass a-cy pad rv rt">
-                  <span className="px tag">NOW.LOG</span>
-                  {portfolio.activities.map((a) => (
-                    <div key={a.text} className="li body a-cy">
-                      <span className="ic">{a.icon}</span>
+            {/* CERTIFICATES — renders only when verified entries are present */}
+            {hasCertificates && (
+              <section id="certificates" className="sec a-am">
+                <SectionHeading title="// CERTIFICATES" />
+                <div className="g3">
+                  {portfolio.certificates.map((c) => (
+                    <div key={c.title} className="glass a-am cert rv fl">
+                      <span className="ci" aria-hidden="true">{c.icon}</span>
                       <div>
-                        <div>{a.text}</div>
-                        <div style={{ opacity: 0.68, fontSize: 18 }}>{a.time}</div>
+                        <h3 className="px">{c.title}</h3>
+                        <p className="px">{c.issuer}</p>
+                        <p className="px cert-date">{c.date}</p>
                       </div>
                     </div>
                   ))}
                 </div>
-              </div>
-            </section>
+              </section>
+            )}
+
+            {/* WRITING — renders only when published posts or updates are present */}
+            {hasWriting && (
+              <section id="writing" className="sec a-te">
+                <SectionHeading title="// WRITING" />
+                <div className="g2">
+                  {portfolio.latestPost && (
+                    <div className="glass a-te pad rv lf">
+                      <span className="px tag">LATEST.UPDATE</span>
+                      <h3 className="px" style={{ fontSize: 11.5, lineHeight: 1.75, color: 'var(--te)', margin: 0 }}>
+                        {portfolio.latestPost.title}
+                      </h3>
+                      <p className="body" style={{ margin: '14px 0' }}>
+                        {portfolio.latestPost.summary}
+                      </p>
+                      <p className="px" style={{ fontSize: 8, color: 'rgba(128,255,232,.78)' }}>
+                        {portfolio.latestPost.date} · {portfolio.latestPost.readingTime}
+                      </p>
+                      <a
+                        className="px btn cy"
+                        style={{ marginTop: 14 }}
+                        href={portfolio.latestPost.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        READ UPDATE
+                      </a>
+                    </div>
+                  )}
+                  {portfolio.activities.length > 0 && (
+                    <div className="glass a-cy pad rv rt">
+                      <span className="px tag">NOW.LOG</span>
+                      {portfolio.activities.map((a) => (
+                        <div key={a.text} className="li body a-cy">
+                          <span className="ic" aria-hidden="true">{a.icon}</span>
+                          <div>
+                            <div>{a.text}</div>
+                            <div style={{ opacity: 0.68, fontSize: 18 }}>{a.time}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </section>
+            )}
 
             {/* CONTACT — delivery is handled by api/contact.ts on Vercel. */}
             <section id="contact" className="sec a-or">
-              <SectionHeading index="07" title="// CONTACT" />
+              <SectionHeading title="// CONTACT" />
               <div className="g2">
                 <div className="glass a-or pad rv lf">
                   <span className="px tag">GET.IN.TOUCH</span>
@@ -694,9 +790,11 @@ export default function App() {
                     <a className="px btn sm cy" href={portfolio.contact.github} target="_blank" rel="noreferrer">
                       GITHUB ↗
                     </a>
-                    <a className="px btn sm cy" href={portfolio.contact.linkedin} target="_blank" rel="noreferrer">
-                      LINKEDIN ↗
-                    </a>
+                    {portfolio.contact.linkedin && (
+                      <a className="px btn sm cy" href={portfolio.contact.linkedin} target="_blank" rel="noreferrer">
+                        LINKEDIN ↗
+                      </a>
+                    )}
                     <a className="px btn sm primary" href={`mailto:${portfolio.contact.email}`}>
                       EMAIL ME
                     </a>

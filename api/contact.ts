@@ -57,12 +57,22 @@ export default async function handler(
   }
 
   if (!name || !email || !message || !email.includes('@')) {
-    sendJson(response, 400, { error: 'Please enter a name, valid email address, and message.' });
+    sendJson(response, 400, { error: 'Enter your name, a valid email address, and a message.' });
     return;
   }
 
-  if (name.length > MAX_NAME_LENGTH || email.length > MAX_EMAIL_LENGTH || message.length > MAX_MESSAGE_LENGTH) {
-    sendJson(response, 400, { error: 'Your message is too long. Please shorten it and try again.' });
+  if (name.length > MAX_NAME_LENGTH) {
+    sendJson(response, 400, { error: `Name must be ${MAX_NAME_LENGTH} characters or fewer.` });
+    return;
+  }
+
+  if (email.length > MAX_EMAIL_LENGTH) {
+    sendJson(response, 400, { error: `Email must be ${MAX_EMAIL_LENGTH} characters or fewer.` });
+    return;
+  }
+
+  if (message.length > MAX_MESSAGE_LENGTH) {
+    sendJson(response, 400, { error: `Message must be ${MAX_MESSAGE_LENGTH.toLocaleString()} characters or fewer.` });
     return;
   }
 
@@ -72,7 +82,9 @@ export default async function handler(
 
   if (!apiKey || !to || !from) {
     console.error('Contact form email variables are not configured.');
-    sendJson(response, 500, { error: 'The contact service is not configured yet.' });
+    sendJson(response, 500, {
+      error: 'The contact form is temporarily unavailable. Email nayanraj083@gmail.com directly instead.',
+    });
     return;
   }
 
@@ -100,13 +112,17 @@ export default async function handler(
 
     if (!resendResponse.ok) {
       console.error('Resend rejected contact email:', await resendResponse.text());
-      sendJson(response, 502, { error: 'Unable to send your message right now. Please try again shortly.' });
+      sendJson(response, 502, {
+        error: 'Unable to send your message right now. Try again shortly, or email nayanraj083@gmail.com directly.',
+      });
       return;
     }
 
     sendJson(response, 200, { ok: true });
   } catch (error) {
     console.error('Contact form email delivery failed:', error);
-    sendJson(response, 500, { error: 'Unable to send your message right now. Please try again shortly.' });
+    sendJson(response, 500, {
+      error: 'Unable to send your message right now. Try again shortly, or email nayanraj083@gmail.com directly.',
+    });
   }
 }

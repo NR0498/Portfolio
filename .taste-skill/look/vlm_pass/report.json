@@ -1,0 +1,747 @@
+{
+ "format": "taste-look/1",
+ "kind": "portfolio",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 6007,
+   "firstBytes": 318401,
+   "samples": 27,
+   "shape": {
+    "type": [
+     60,
+     400,
+     116,
+     40
+    ],
+    "bands": [
+     36,
+     828,
+     1041,
+     1876,
+     3335,
+     4838,
+     5934
+    ],
+    "menu": [
+     [
+      2,
+      13,
+      15,
+      4
+     ],
+     [
+      2,
+      18,
+      15,
+      4
+     ],
+     [
+      2,
+      23,
+      15,
+      4
+     ],
+     [
+      2,
+      29,
+      15,
+      4
+     ],
+     [
+      2,
+      34,
+      15,
+      4
+     ],
+     [
+      2,
+      40,
+      15,
+      4
+     ]
+    ],
+    "heading": [
+     27,
+     31,
+     64,
+     8
+    ],
+    "media": null,
+    "action": [
+     45,
+     74,
+     13,
+     5
+    ],
+    "rhythm": [],
+    "tones": [
+     4,
+     5,
+     5,
+     7,
+     5,
+     4,
+     3,
+     3,
+     4,
+     6,
+     4,
+     3,
+     1,
+     2,
+     4,
+     5,
+     4,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "accent": 1
+   },
+   "controls": 52,
+   "findings": [
+    {
+     "level": "review",
+     "code": "cut-text",
+     "where": "div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(8) > span:nth-of-type(1)",
+     "what": "Check for clipped words or amounts."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > aside:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > aside:nth-of-type(1) > p:nth-of-type(2)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "aside:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > aside:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "depth",
+     "where": "page",
+     "what": "Fewer than eight likely sections. Count each form, gallery or comparison once. Exclude credits. Which question is unanswered?"
+    },
+    {
+     "level": "review",
+     "code": "scattered-copy",
+     "where": "#home",
+     "what": "11 small text groups spread across the opening. Use one paragraph by the title. Move labels to the next view."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "aside:nth-of-type(1) > nav:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(2)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > aside:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "div:nth-of-type(1) > aside:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "#hero-inner > div:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    }
+   ],
+   "counts": {
+    "cut-text": 1,
+    "mono-label": 212,
+    "depth": 1,
+    "scattered-copy": 1,
+    "image-text": 10
+   },
+   "inspectMs": 2034,
+   "image": "desktop.jpg",
+   "frames": [
+    0,
+    429,
+    858,
+    1287,
+    1716,
+    2145,
+    2574,
+    3004,
+    3433,
+    3862,
+    4291,
+    4720,
+    5149,
+    5578,
+    6007
+   ],
+   "elapsedMs": 7467
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 10818,
+   "firstBytes": 318401,
+   "samples": 25,
+   "shape": {
+    "type": [
+     40,
+     400,
+     150,
+     60
+    ],
+    "bands": [
+     122,
+     1035,
+     1249,
+     2951,
+     6340,
+     9129,
+     10295
+    ],
+    "menu": [
+     [
+      4,
+      7,
+      20,
+      5
+     ],
+     [
+      27,
+      7,
+      23,
+      5
+     ],
+     [
+      51,
+      7,
+      25,
+      5
+     ],
+     [
+      78,
+      7,
+      18,
+      5
+     ]
+    ],
+    "heading": [
+     39,
+     22,
+     22,
+     7
+    ],
+    "media": null,
+    "action": [
+     25,
+     96,
+     49,
+     6
+    ],
+    "rhythm": []
+   },
+   "controls": 52,
+   "findings": [
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "#hero-inner > div:nth-of-type(1) > span:nth-of-type(2)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "#hero-inner > h1:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "#hero-inner > p:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "depth",
+     "where": "page",
+     "what": "Fewer than eight likely sections. Count each form, gallery or comparison once. Exclude credits. Which question is unanswered?"
+    },
+    {
+     "level": "review",
+     "code": "scattered-copy",
+     "where": "#home",
+     "what": "9 small text groups spread across the opening. Use one paragraph by the title. Move labels to the next view."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "div:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "header:nth-of-type(1) > nav:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(2)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "#hero-inner > div:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "#hero-inner > div:nth-of-type(3) > button:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    }
+   ],
+   "counts": {
+    "mono-label": 208,
+    "depth": 1,
+    "scattered-copy": 1,
+    "image-text": 8
+   },
+   "inspectMs": 1493,
+   "image": "phone.jpg",
+   "frames": [
+    0,
+    983,
+    1967,
+    2950,
+    3934,
+    4917,
+    5901,
+    6884,
+    7868,
+    8851,
+    9835,
+    10818
+   ],
+   "elapsedMs": 3986
+  },
+  {
+   "height": 768,
+   "width": 1024,
+   "reduced": false,
+   "scroll": 7955,
+   "firstBytes": 318401,
+   "samples": 27,
+   "shape": {
+    "type": [
+     51,
+     400,
+     116,
+     40
+    ],
+    "menu": [
+     [
+      2,
+      15,
+      20,
+      5
+     ],
+     [
+      2,
+      21,
+      20,
+      5
+     ],
+     [
+      2,
+      28,
+      20,
+      5
+     ],
+     [
+      2,
+      34,
+      20,
+      5
+     ],
+     [
+      2,
+      40,
+      20,
+      5
+     ],
+     [
+      2,
+      47,
+      20,
+      5
+     ]
+    ],
+    "heading": [
+     29,
+     35,
+     66,
+     8
+    ],
+    "media": null,
+    "action": [
+     43,
+     84,
+     19,
+     6
+    ],
+    "rhythm": []
+   },
+   "controls": 52,
+   "findings": [
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > aside:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > aside:nth-of-type(1) > p:nth-of-type(2)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "aside:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > aside:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "scattered-copy",
+     "where": "#home",
+     "what": "11 small text groups spread across the opening. Use one paragraph by the title. Move labels to the next view."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "aside:nth-of-type(1) > nav:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(2)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > aside:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "div:nth-of-type(1) > aside:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "#hero-inner > div:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    }
+   ],
+   "counts": {
+    "mono-label": 212,
+    "scattered-copy": 1,
+    "image-text": 10
+   },
+   "inspectMs": 1353,
+   "image": "1024x768.jpg",
+   "elapsedMs": 1437
+  },
+  {
+   "height": 1024,
+   "width": 768,
+   "reduced": false,
+   "scroll": 7857,
+   "firstBytes": 318401,
+   "samples": 26,
+   "shape": {
+    "type": [
+     40,
+     400,
+     150,
+     60
+    ],
+    "menu": [
+     [
+      2,
+      6,
+      10,
+      4
+     ],
+     [
+      13,
+      6,
+      11,
+      4
+     ],
+     [
+      26,
+      6,
+      13,
+      4
+     ],
+     [
+      40,
+      6,
+      17,
+      4
+     ],
+     [
+      57,
+      6,
+      15,
+      4
+     ],
+     [
+      73,
+      6,
+      14,
+      4
+     ]
+    ],
+    "heading": [
+     44,
+     27,
+     11,
+     6
+    ],
+    "media": null,
+    "action": [
+     24,
+     77,
+     25,
+     5
+    ],
+    "rhythm": []
+   },
+   "controls": 52,
+   "findings": [
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "#hero-inner > div:nth-of-type(1) > span:nth-of-type(2)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "#hero-inner > h1:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "#hero-inner > p:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "scattered-copy",
+     "where": "#home",
+     "what": "11 small text groups spread across the opening. Use one paragraph by the title. Move labels to the next view."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "div:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "header:nth-of-type(1) > nav:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(2)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "#hero-inner > div:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "#hero-inner > div:nth-of-type(3) > button:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    }
+   ],
+   "counts": {
+    "mono-label": 209,
+    "scattered-copy": 1,
+    "image-text": 10
+   },
+   "inspectMs": 1313,
+   "image": "768x1024.jpg",
+   "elapsedMs": 1393
+  },
+  {
+   "height": 720,
+   "width": 320,
+   "reduced": true,
+   "scroll": 12626,
+   "firstBytes": 318401,
+   "samples": 19,
+   "shape": {
+    "type": [
+     40,
+     400,
+     150,
+     60
+    ],
+    "menu": [
+     [
+      5,
+      8,
+      25,
+      6
+     ],
+     [
+      32,
+      8,
+      27,
+      6
+     ],
+     [
+      62,
+      8,
+      30,
+      6
+     ]
+    ],
+    "heading": [
+     37,
+     27,
+     27,
+     8
+    ],
+    "media": null,
+    "action": [
+     70,
+     2,
+     25,
+     5
+    ],
+    "rhythm": []
+   },
+   "controls": 52,
+   "findings": [
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "#hero-inner > div:nth-of-type(1) > span:nth-of-type(2)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "#hero-inner > h1:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "#hero-inner > p:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "div:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "header:nth-of-type(1) > nav:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(2)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "#hero-inner > div:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    }
+   ],
+   "counts": {
+    "mono-label": 208,
+    "image-text": 3
+   },
+   "inspectMs": 1739,
+   "image": "320x720.jpg",
+   "reflow": [
+    {
+     "standard": 16,
+     "root": 16,
+     "extra": 0
+    },
+    {
+     "standard": 20,
+     "root": 20,
+     "extra": 0
+    },
+    {
+     "standard": 32,
+     "root": 32,
+     "extra": 0
+    }
+   ],
+   "elapsedMs": 1963
+  }
+ ],
+ "readyMs": 442,
+ "sampledMs": 17494,
+ "elapsedMs": 18215,
+ "page": "page.jpg",
+ "overview": "overview.jpg"
+}

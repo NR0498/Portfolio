@@ -1,0 +1,296 @@
+{
+ "format": "taste-look/1",
+ "kind": "portfolio",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 6061,
+   "firstBytes": 318452,
+   "samples": 27,
+   "shape": {
+    "type": [
+     60,
+     400,
+     116,
+     40
+    ],
+    "menu": [
+     [
+      2,
+      13,
+      15,
+      4
+     ],
+     [
+      2,
+      18,
+      15,
+      4
+     ],
+     [
+      2,
+      23,
+      15,
+      4
+     ],
+     [
+      2,
+      29,
+      15,
+      4
+     ],
+     [
+      2,
+      34,
+      15,
+      4
+     ],
+     [
+      2,
+      40,
+      15,
+      4
+     ]
+    ],
+    "heading": [
+     27,
+     34,
+     64,
+     8
+    ],
+    "media": null,
+    "action": [
+     45,
+     77,
+     13,
+     5
+    ],
+    "rhythm": [],
+    "tones": [
+     4,
+     5,
+     5,
+     7,
+     5,
+     4,
+     3,
+     3,
+     4,
+     6,
+     4,
+     3,
+     1,
+     2,
+     3,
+     5,
+     4,
+     2,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "accent": 1
+   },
+   "controls": 52,
+   "findings": [
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > aside:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > aside:nth-of-type(1) > p:nth-of-type(2)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "aside:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > aside:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "aside:nth-of-type(1) > nav:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(2)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > aside:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "div:nth-of-type(1) > aside:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "#hero-inner > div:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    }
+   ],
+   "counts": {
+    "mono-label": 212,
+    "image-text": 10
+   },
+   "inspectMs": 2181,
+   "image": "desktop.jpg",
+   "frames": [
+    0,
+    758,
+    1515,
+    2273,
+    3031,
+    3788,
+    4546,
+    5303,
+    6061
+   ],
+   "elapsedMs": 5350
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 10818,
+   "firstBytes": 318452,
+   "samples": 25,
+   "shape": {
+    "type": [
+     40,
+     400,
+     150,
+     60
+    ],
+    "menu": [
+     [
+      4,
+      7,
+      20,
+      5
+     ],
+     [
+      27,
+      7,
+      23,
+      5
+     ],
+     [
+      51,
+      7,
+      25,
+      5
+     ],
+     [
+      78,
+      7,
+      18,
+      5
+     ]
+    ],
+    "heading": [
+     39,
+     22,
+     22,
+     7
+    ],
+    "media": null,
+    "action": [
+     25,
+     96,
+     49,
+     6
+    ],
+    "rhythm": []
+   },
+   "controls": 52,
+   "findings": [
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "#hero-inner > div:nth-of-type(1) > span:nth-of-type(2)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "#hero-inner > h1:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "#hero-inner > p:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "div:nth-of-type(1) > header:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "header:nth-of-type(1) > nav:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(2)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "#hero-inner > div:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "#hero-inner > div:nth-of-type(3) > button:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    }
+   ],
+   "counts": {
+    "mono-label": 208,
+    "image-text": 8
+   },
+   "inspectMs": 1773,
+   "image": "phone.jpg",
+   "frames": [
+    0,
+    2164,
+    4327,
+    6491,
+    8654,
+    10818
+   ],
+   "elapsedMs": 3319
+  }
+ ],
+ "readyMs": 417,
+ "sampledMs": 9469,
+ "elapsedMs": 10175,
+ "overview": "overview.jpg"
+}

@@ -1,18 +1,35 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { portfolio } from '../../portfolioData';
+import { ProjectPlaceholder } from './ProjectPlaceholder';
 
-const projects = portfolio.projects;
+const FILTER_GROUPS = [
+  { id: 'all', label: 'ALL' },
+  { id: 'featured', label: 'FEATURED', match: ['FEATURED · VISION', 'FEATURED · GEO AI', 'FEATURED · PHYSICAL AI'] },
+  { id: 'ai', label: 'AI / AGENTS', match: ['AI / RAG', 'AI AGENTS'] },
+  { id: 'vision', label: 'VISION / ROBOTICS', match: ['FEATURED · VISION', 'FEATURED · GEO AI', 'FEATURED · PHYSICAL AI', 'EMBEDDED · PROTOTYPE', 'DESIGN STUDY'] },
+  { id: 'data', label: 'DATA / RESEARCH', match: ['RESEARCH', 'DATA PIPELINE', 'DATA + AI'] },
+  { id: 'web', label: 'FULL-STACK / DEVSECOPS', match: ['FULL-STACK', 'DEVSECOPS'] },
+] as const;
 
 /**
  * Horizontal project gallery: native scroll + snap (trackpad, touch, shift+wheel),
- * mouse drag, arrow buttons, dots and keyboard. Cards tilt and arc smoothly in 3D via rAF.
+ * category filter bar, click-to-center side cards, mouse drag, arrows, touch-safe dots & keyboard.
  */
 export function ProjectGallery() {
+  const [filterId, setFilterId] = useState<(typeof FILTER_GROUPS)[number]['id']>('all');
   const trackRef = useRef<HTMLDivElement>(null);
   const drag = useRef({ active: false, startX: 0, startLeft: 0, moved: false });
   const rafRef = useRef(0);
   const bestRef = useRef(0);
   const [index, setIndex] = useState(0);
+
+  const projects = useMemo(() => {
+    if (filterId === 'all') return portfolio.projects;
+    const group = FILTER_GROUPS.find((g) => g.id === filterId);
+    if (!group || !('match' in group)) return portfolio.projects;
+    const set = new Set<string>(group.match);
+    return portfolio.projects.filter((p) => set.has(p.cat));
+  }, [filterId]);
 
   const measure = useCallback(() => {
     const track = trackRef.current;
@@ -54,6 +71,16 @@ export function ProjectGallery() {
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
+    bestRef.current = 0;
+    setIndex(0);
+    track.scrollTo({ left: 0, behavior: 'auto' });
+    const id = window.requestAnimationFrame(measure);
+    return () => window.cancelAnimationFrame(id);
+  }, [filterId, measure]);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
     measure();
     track.addEventListener('scroll', scheduleMeasure, { passive: true });
     window.addEventListener('resize', scheduleMeasure);
@@ -62,7 +89,7 @@ export function ProjectGallery() {
       window.removeEventListener('resize', scheduleMeasure);
       if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
     };
-  }, [measure, scheduleMeasure]);
+  }, [measure, scheduleMeasure, projects.length]);
 
   function goTo(i: number) {
     const track = trackRef.current;
@@ -118,11 +145,25 @@ export function ProjectGallery() {
 
   return (
     <div className="gallery rv up">
+      <div className="gal-filters" role="group" aria-label="Filter projects">
+        {FILTER_GROUPS.map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            className={`px gfilt${filterId === g.id ? ' on' : ''}`}
+            onClick={() => setFilterId(g.id)}
+            aria-pressed={filterId === g.id}
+          >
+            {g.label}
+          </button>
+        ))}
+      </div>
+
       <div className="gal-bar">
-        <span className="px gal-count">
+        <span className="px gal-count" aria-live="polite">
           <b>{String(index + 1).padStart(2, '0')}</b> / {String(projects.length).padStart(2, '0')}
         </span>
-        <span className="px gal-hint">◀ DRAG · SWIPE · SCROLL ▶</span>
+        <span className="px gal-hint">◀ DRAG · SWIPE · CLICK · KEYS ▶</span>
         <div className="gal-arrows">
           <button
             type="button"
@@ -137,7 +178,7 @@ export function ProjectGallery() {
             type="button"
             className="px btn sm cy"
             onClick={() => goTo(index + 1)}
-            disabled={index === projects.length - 1}
+            disabled={index >= projects.length - 1}
             aria-label="Next project"
           >
             ▶
@@ -154,10 +195,15 @@ export function ProjectGallery() {
           if (e.key === 'ArrowRight') {
             e.preventDefault();
             goTo(index + 1);
-          }
-          if (e.key === 'ArrowLeft') {
+          } else if (e.key === 'ArrowLeft') {
             e.preventDefault();
             goTo(index - 1);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            goTo(0);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            goTo(projects.length - 1);
           }
         }}
         onPointerDown={onPointerDown}
@@ -167,14 +213,22 @@ export function ProjectGallery() {
         onClickCapture={onClickCapture}
       >
         {projects.map((p, i) => (
-          <div key={p.title} className={`slide${i === index ? ' active' : ''}`}>
+          <div
+            key={p.title}
+            className={`slide${i === index ? ' active' : ''}`}
+            onClick={() => {
+              if (i !== index) goTo(i);
+            }}
+          >
             <article className={`glass pc ${p.accent}`}>
               <div className="pimg">
-                <div className="scan" />
+                <div className="scan" aria-hidden="true" />
                 {p.image ? (
                   <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" draggable={false} />
+                ) : p.scene ? (
+                  <ProjectPlaceholder scene={p.scene} />
                 ) : (
-                  <span className="gl px">{p.glyph}</span>
+                  <span className="gl px" aria-hidden="true">{p.glyph}</span>
                 )}
                 <span className="px cat">{p.cat}</span>
                 <span className="px pnum">#{String(i + 1).padStart(2, '0')}</span>
@@ -208,19 +262,23 @@ export function ProjectGallery() {
         ))}
       </div>
 
-      <div className="gal-dots" role="tablist" aria-label="Choose project">
-        {projects.map((p, i) => (
-          <button
-            key={p.title}
-            type="button"
-            role="tab"
-            aria-selected={i === index}
-            aria-label={p.title}
-            className={`dot ${p.accent}${i === index ? ' on' : ''}`}
-            onClick={() => goTo(i)}
-          />
-        ))}
-      </div>
+      {projects.length > 1 && (
+        <div className="gal-dots" role="tablist" aria-label="Choose project">
+          {projects.map((p, i) => (
+            <button
+              key={p.title}
+              type="button"
+              role="tab"
+              aria-selected={i === index}
+              aria-label={p.title}
+              className={`dot-btn ${p.accent}${i === index ? ' on' : ''}`}
+              onClick={() => goTo(i)}
+            >
+              <span className="dot" aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

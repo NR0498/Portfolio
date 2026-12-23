@@ -1,0 +1,348 @@
+{
+ "format": "taste-look/1",
+ "kind": "portfolio",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 6598,
+   "firstBytes": 317742,
+   "assetBytes": 317742,
+   "samples": 5,
+   "shape": {
+    "type": [
+     24,
+     400,
+     125,
+     40
+    ],
+    "heading": [
+     49,
+     12,
+     12,
+     9
+    ],
+    "media": null,
+    "action": [
+     41,
+     5,
+     22,
+     43
+    ],
+    "rhythm": [],
+    "tones": [
+     1,
+     1,
+     4,
+     5,
+     1,
+     1,
+     1,
+     1,
+     6,
+     7,
+     2,
+     1,
+     1,
+     1,
+     3,
+     4,
+     3,
+     2,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    "accent": 1
+   },
+   "controls": 3,
+   "findings": [
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > span:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > h2:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > span:nth-of-type(2)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "fix",
+     "code": "task",
+     "where": "step 9 (tap)",
+     "what": "Multiple visible targets. Narrow the selector."
+    },
+    {
+     "level": "review",
+     "code": "offline",
+     "where": "browser",
+     "what": "Blocked remote requests or writes during input. Use local data."
+    },
+    {
+     "level": "review",
+     "code": "network",
+     "where": "browser",
+     "what": "Stylesheet request failed. Check connectivity and the fallback."
+    },
+    {
+     "level": "review",
+     "code": "network",
+     "where": "browser",
+     "what": "Image request failed. Check connectivity and the fallback."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > span:nth-of-type(2)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    }
+   ],
+   "counts": {
+    "mono-label": 10,
+    "image-text": 2
+   },
+   "inspectMs": 2181,
+   "image": "desktop.jpg",
+   "frames": [
+    0
+   ],
+   "motion": {
+    "range": "task",
+    "start": 0,
+    "end": 4169,
+    "frames": 69,
+    "file": "desktop.webp",
+    "elapsedMs": 7749,
+    "samples": [
+     [
+      0,
+      0
+     ],
+     [
+      983,
+      0
+     ],
+     [
+      1966,
+      0
+     ],
+     [
+      2950,
+      0
+     ],
+     [
+      3883,
+      1893
+     ],
+     [
+      4866,
+      1987
+     ],
+     [
+      5833,
+      4169
+     ],
+     [
+      6766,
+      4169
+     ],
+     [
+      7749,
+      4169
+     ]
+    ]
+   },
+   "task": {
+    "steps": 13,
+    "completed": 8,
+    "checkpoints": [
+     1,
+     3,
+     5,
+     7
+    ]
+   },
+   "elapsedMs": 10088
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 11959,
+   "firstBytes": 317742,
+   "assetBytes": 317742,
+   "samples": 6,
+   "shape": {
+    "type": [
+     18,
+     400,
+     125,
+     40
+    ],
+    "heading": [
+     30,
+     32,
+     44,
+     5
+    ],
+    "media": null,
+    "action": [
+     27,
+     7,
+     51,
+     53
+    ],
+    "rhythm": []
+   },
+   "controls": 3,
+   "findings": [
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > span:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > h2:nth-of-type(1)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "review",
+     "code": "mono-label",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > span:nth-of-type(2)",
+     "what": "Replace uppercase mono labels with normal text."
+    },
+    {
+     "level": "fix",
+     "code": "task",
+     "where": "step 7 (see)",
+     "what": "Expected element or text is missing from this view."
+    },
+    {
+     "level": "review",
+     "code": "offline",
+     "where": "browser",
+     "what": "Blocked remote requests or writes during input. Use local data."
+    },
+    {
+     "level": "review",
+     "code": "network",
+     "where": "browser",
+     "what": "Stylesheet request failed. Check connectivity and the fallback."
+    },
+    {
+     "level": "review",
+     "code": "network",
+     "where": "browser",
+     "what": "Image request failed. Check connectivity and the fallback."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(3)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    },
+    {
+     "level": "review",
+     "code": "image-text",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+     "what": "Text may blend into the image. Check at full size. Move the text or adjust the crop."
+    }
+   ],
+   "counts": {
+    "mono-label": 10,
+    "image-text": 2
+   },
+   "inspectMs": 1455,
+   "image": "phone.jpg",
+   "frames": [
+    0
+   ],
+   "motion": {
+    "range": "task",
+    "start": 0,
+    "end": 3269,
+    "frames": 59,
+    "file": "phone.webp",
+    "elapsedMs": 6167,
+    "samples": [
+     [
+      0,
+      0
+     ],
+     [
+      1200,
+      0
+     ],
+     [
+      2450,
+      0
+     ],
+     [
+      3717,
+      2631
+     ],
+     [
+      4800,
+      3269
+     ],
+     [
+      6167,
+      3269
+     ]
+    ]
+   },
+   "task": {
+    "steps": 13,
+    "completed": 6,
+    "checkpoints": [
+     1,
+     3,
+     5
+    ]
+   },
+   "elapsedMs": 7722
+  }
+ ],
+ "readyMs": 412,
+ "sampledMs": 18567,
+ "elapsedMs": 24850,
+ "overview": "overview.jpg",
+ "motionSheet": "motion.jpg",
+ "taskSheets": [
+  "story.jpg"
+ ]
+}

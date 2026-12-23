@@ -27,7 +27,12 @@ export function CallingCard({ onLeave, onDone }: CallingCardProps) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' || e.key === 'Enter') start();
+      if (e.key === 'Escape' || e.key === 'Enter') {
+        start();
+      } else if (e.key === ' ' || e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        setFlipped((f) => !f);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -94,7 +99,7 @@ export function CallingCard({ onLeave, onDone }: CallingCardProps) {
   }, []);
 
   return (
-    <div className={`intro${leaving ? ' leaving' : ''}`} onClick={start} role="dialog" aria-label="Calling card">
+    <div className={`intro${leaving ? ' leaving' : ''}`} onClick={start} role="dialog" aria-modal="true" aria-label="Calling card">
       <button type="button" className="px skip" onClick={start}>
         SKIP [ESC]
       </button>
@@ -103,9 +108,20 @@ export function CallingCard({ onLeave, onDone }: CallingCardProps) {
           <div ref={tiltRef} className="tilt-wrap">
             <div
               className={`ccard${flipped ? ' flipped' : ''}`}
+              role="button"
+              tabIndex={0}
+              aria-pressed={flipped}
+              aria-label="Flip calling card"
               onClick={(e) => {
                 e.stopPropagation();
                 setFlipped((f) => !f);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === ' ' || e.key === 'Enter') {
+                  e.stopPropagation();
+                  e.preventDefault();
+                  setFlipped((f) => !f);
+                }
               }}
             >
               <div className="face glass cf">
@@ -130,9 +146,9 @@ export function CallingCard({ onLeave, onDone }: CallingCardProps) {
                     RAJ
                   </h2>
                   <span className="px ctitle">
-                    AI/ML ENGINEER
+                    COMPUTER VISION · PHYSICAL AI
                     <br />
-                    ROBOTICS · FULL-STACK
+                    MULTIMODAL · FULL-STACK
                   </span>
                   <div className="cchips px">
                     <span>ML/AI</span>
@@ -164,7 +180,7 @@ export function CallingCard({ onLeave, onDone }: CallingCardProps) {
           </div>
         </div>
       </div>
-      <span className="px hint2">CLICK CARD TO FLIP</span>
+      <span className="px hint2">CLICK CARD OR PRESS [F] TO FLIP</span>
       <button type="button" className="px btn primary start" onClick={start}>
         PRESS START ▶
       </button>
